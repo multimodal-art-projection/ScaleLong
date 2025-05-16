@@ -5,7 +5,7 @@
 **ScaleLong** specifically engineered for the **fine-grained** assessment of the **Multi-Timescale** Capabilities of Multimodal LLMs (MLLMs) in **Long Videos**.
 
 <div align="center">
-<img src=imgs/LongVideoBench.pdf width=90% />
+<img src=imgs/LongVideoBench.png width=90% />
 </div>
 
 
