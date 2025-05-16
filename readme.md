@@ -24,8 +24,9 @@ ScaleLong is designed to assess the **Multi-Timescale** Capabilities of Multimod
 Representative samples from ScaleLong. Each sample in ScaleLong comprises a video paired with carefully designed questions, structured across four hierarchical temporal scales. The correct answers are indicated in yellow.
 
 <div align="center">
-<img src=imgs/FG-LongVideoBench.jpg width=90% />
+<img src=imgs/FG-LongVideoBench.png width=90% />
 </div>
+
 
 
 ## 🆚 Comparion with other long video benchmarks
@@ -72,7 +73,7 @@ One example for evaluating InternVL-2.5 can be seen in [internvl2_5.sh](scripts/
 <div align="center">
 <img src=imgs/experiment.png width=90% />
 </div>
-**MLLMs exhibit substantial performance disparities across task types.** For the vast majority of models, Object Recognition tasks achieve the highest accuracy, whereas Counting Problems tasks incur the lowest. 
+**Performance disparities across task types.** For the vast majority of models, Object Recognition tasks achieve the highest accuracy, whereas Counting Problems tasks incur the lowest. 
 
 <div align="center">
 <img src=imgs/experment_task_types.png width=90% />
