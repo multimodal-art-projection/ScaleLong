@@ -80,11 +80,13 @@ One example for evaluating InternVL-2.5 can be seen in [internvl2_5.sh](scripts/
 
 ### Ablation Study
 
-Q: How does performance change as we increase the total number of visual tokens—either by sampling more frames or by raising resolution?
-A: Under a fixed resolution, increasing the number of input frames consistently improves multi-timescale long-video understanding, with the greatest gains on Clip-level tasks.
+**Q:** How does performance change as we increase the total number of visual tokens—either by sampling more frames or by raising resolution?
 
-Q: When the total visual‐token budget is held constant, does distributing tokens across more frames or into higher resolution yield greater gains?
-A: Under a fixed frame count, raising resolution generally improves performance across Clip, Shot, Event, and Story tasks, but sometimes yields diminishing or even negative returns.
+**A:** Under a fixed resolution, increasing the number of input frames consistently improves multi-timescale long-video understanding, with the greatest gains on Clip-level tasks.
+
+**Q:** When the total visual‐token budget is held constant, does distributing tokens across more frames or into higher resolution yield greater gains?
+
+**A: **Under a fixed frame count, raising resolution generally improves performance across Clip, Shot, Event, and Story tasks, but sometimes yields diminishing or even negative returns.
 
 ### Error Analysis
 
@@ -93,4 +95,3 @@ Although overall error rates were comparable across models, two categories—mis
 <div align="center">
 <img src=imgs/wrong_design.png width=90% />
 </div>
-
