@@ -24,7 +24,7 @@ ScaleLong is designed to assess the **Multi-Timescale** Capabilities of Multimod
 Representative samples from ScaleLong. Each sample in ScaleLong comprises a video paired with carefully designed questions, structured across four hierarchical temporal scales. The correct answers are indicated in yellow.
 
 <div align="center">
-<img src=imgs/FG-LongVideoBench.png width=90% />
+<img src=imgs/FG_LongVideoBench.png width=90% />
 </div>
 
 
