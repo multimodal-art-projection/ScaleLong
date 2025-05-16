@@ -86,7 +86,7 @@ One example for evaluating InternVL-2.5 can be seen in [internvl2_5.sh](scripts/
 
 **Q:** When the total visual‐token budget is held constant, does distributing tokens across more frames or into higher resolution yield greater gains?
 
-**A: **Under a fixed frame count, raising resolution generally improves performance across Clip, Shot, Event, and Story tasks, but sometimes yields diminishing or even negative returns.
+**A:** Under a fixed frame count, raising resolution generally improves performance across Clip, Shot, Event, and Story tasks, but sometimes yields diminishing or even negative returns.
 
 ### Error Analysis
 
