@@ -73,6 +73,7 @@ One example for evaluating InternVL-2.5 can be seen in [internvl2_5.sh](scripts/
 <div align="center">
 <img src=imgs/experiment.png width=90% />
 </div>
+
 **Performance Disparities.** For the vast majority of models, Object Recognition tasks achieve the highest accuracy, whereas Counting Problems tasks incur the lowest. 
 
 <div align="center">
