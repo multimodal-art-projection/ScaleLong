@@ -2,44 +2,41 @@
 
 [**🤗 ScaleLong Dataset**](https://huggingface.co/datasets/ScaleLong/ScaleLong)
 
-
-IV‑Bench is a benchmark for evaluating the capabilities of multimodal large‑language models in image‑grounded video perception and reasoning. It pairs 966 videos with 2,560 externally sourced image–text queries, each requiring both video and image context for an accurate answer.
-
+**ScaleLong** specifically engineered for the **fine-grained** assessment of the **Multi-Timescale** Capabilities of Multimodal LLMs (MLLMs) in **Long Videos**.
 
 <div align="center">
-<img src=imgs/overview.png width=90% />
+<img src=imgs/LongVideoBench.pdf width=90% />
 </div>
 
 
-## 👀 Instruction to IV-Bench
 
-**IV-Bench** is the first comprehensive benchmark for evaluating **Image-Grounded Video perception and reasoning**. IV-Bench comprises **966 videos** paired with **2,560 meticulously annotated image-text queries**, where the images, collected from external sources rather than extracted from the videos themselves, provide the essential context required to accurately answer the queries. The dataset spans **5 major categories** and covers **13 distinct tasks** (7 perception and 6 reasoning tasks), ensuring substantial diversity across various scenarios and task types.
+## 👀 Instruction to ScaleLong
+
+ScaleLong is designed to assess the **Multi-Timescale** Capabilities of Multimodal LLMs (MLLMs) in **Long Videos**. By embedding questions at **four hierarchical** temporal scales (Clip, Shot, Event, and Story) within the same video content, it enables robust evaluation of MLLM performance at each distinct scale. ScaleLong includes 269 diverse videos (averaging **86 minutes**), with 8 questions per video (two per scale), across 5 major categories and 36 subcategories.
 
 ### Features
 
-- **Image–Text Queries** Multiple queries per video, each pairing an externally sourced image with a question to provide essential contextual cues.
-
-- **Five Diverse Categories** Videos (≥ 5 min) span Knowledge, Film & TV, Sports, Artistic Performances, and Life Records for broad coverage.
-
-- **Thirteen Evaluation Tasks** A mix of perception and reasoning tasks designed to rigorously test multimodal understanding.
+- **Multi Timescale Queries Queries.** Unlike existing benchmarks, ScaleLong structures queries at four meticulously defined temporal scales—Clip, Shot, Event, and Story—all within each individual video. Such a design enables precise evaluation of how MLLMs handle different temporal granularities while keeping the narrative context consistent.
+- **Diverse Video Content and Task Design.** For comprehensive MLLM evaluation, ScaleLong offers extensive content diversity, featuring 5 main video categories (e.g., Sports, Documentaries) spanning 36 subcategories. It also incorporates 5 distinct task types (e.g., Causal Reasoning, Action Understanding) designed to probe deeper comprehension. This structured variety ensures representative assessment across diverse, real-world long-video scenarios.
 
 
-## 🎞️ Representative examples from IV-Bench
-Each IV-Bench sample consists of a video paired with an image-text query. The correct answer is marked in green, with relevant video frames also highlighted in green.
+## 🎞️ Representative examples from ScaleLong
+Representative samples from ScaleLong. Each sample in ScaleLong comprises a video paired with carefully designed questions, structured across four hierarchical temporal scales. The correct answers are indicated in yellow.
 
 <div align="center">
-<img src=imgs/examples.png width=90% />
+<img src=imgs/FG-LongVideoBench.jpg width=90% />
 </div>
 
-## 🆚 Comparion with other video benchmarks
-Different from other video benchmarks that contain only text-only queries or image-unnecessary queries, IV-Bench is the first manually annotated benchmark explicitly designed to evaluate image-grounded video understanding, employing two rigorous rounds of quality checks to ensure images are essential for correctly answering every query.
+
+## 🆚 Comparion with other long video benchmarks
+Comparison with other benchmarks, where the abbreviations are defined as follows: **Anno.** (Annotation Method), **A** (Automatic Annotation), **M** (Manual Annotation), **#Genres** (Number of Video Genres).  **MTS** is the abbreviation for Multi-Timescale, and **IV-MTS** is the abbreviation for Intra-Video Multi-Timescale.
 
 <div align="center">
 <img src=imgs/comparison.png width=90% />
 </div>
 
 
-## 🛠️ How to use IV-Bench
+## 🛠️ How to use ScaleLong
 
 ### 1. Installation
 
@@ -47,13 +44,13 @@ We have provided the complete environment configuration required for evaluating 
 
 ### 2. Download dataset from huggingface
 
-huggingface-cli download --repo-type dataset --resume-download IV-Bench/IV-Bench --local-dir your_local_path
+huggingface-cli download --repo-type dataset --resume-download ScaleLong/ScaleLong --local-dir your_local_path
 
 ### 3. Model Evaluation
 
 ```python
 conda activate image_video
-python inference_ivbench.py \
+python inference.py \
     --model_name="$MODEL_NAME" \
     --question_file="$QUESTION_FILE" \
     --model_path="$MODEL_PATH" \
@@ -70,16 +67,30 @@ One example for evaluating InternVL-2.5 can be seen in [internvl2_5.sh](scripts/
 
 ### Main Results
 
+**Main.** We observe a pronounced U-shaped trend: accuracy peaks at the two extremes (Clip and Story) but dips markedly at the intermediate timescales (Shot and Event).
+
 <div align="center">
 <img src=imgs/experiment.png width=90% />
+</div>
+**MLLMs exhibit substantial performance disparities across task types.** For the vast majority of models, Object Recognition tasks achieve the highest accuracy, whereas Counting Problems tasks incur the lowest. 
+
+<div align="center">
+<img src=imgs/experment_task_types.png width=90% />
 </div>
 
 ### Ablation Study
 
-<div align="center">
-<img src=imgs/ablation_study1.png width=90% />
-</div>
+Q: How does performance change as we increase the total number of visual tokens—either by sampling more frames or by raising resolution?
+A: Under a fixed resolution, increasing the number of input frames consistently improves multi-timescale long-video understanding, with the greatest gains on Clip-level tasks.
+
+Q: When the total visual‐token budget is held constant, does distributing tokens across more frames or into higher resolution yield greater gains?
+A: Under a fixed frame count, raising resolution generally improves performance across Clip, Shot, Event, and Story tasks, but sometimes yields diminishing or even negative returns.
+
+### Error Analysis
+
+Although overall error rates were comparable across models, two categories—missing information and spatial replacement—stood out with the highest failure rates.
 
 <div align="center">
-<img src=imgs/ablation_study2.png width=90% />
+<img src=imgs/wrong_design.png width=90% />
 </div>
+
