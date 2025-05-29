@@ -1,6 +1,6 @@
 # ScaleLong: A Multi-Timescale Benchmark for Long Video Understanding
 
-[**🤗 ScaleLong Dataset**](https://huggingface.co/datasets/ScaleLong/ScaleLong)
+[**🤗 ScaleLong Dataset**](https://huggingface.co/datasets/m-a-p/ScaleLong)
 
 **ScaleLong** specifically engineered for the **fine-grained** assessment of the **Multi-Timescale** Capabilities of Multimodal LLMs (MLLMs) in **Long Videos**.
 
